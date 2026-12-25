@@ -1,0 +1,40 @@
+{
+  "company": "Northwind Lane (fictional)",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "REFUND-01",
+      "title": "30-day refund window",
+      "rule": "A refund is allowed when days_since_delivery is 30 or less, and must be denied when it is 31 or more. Use the order record, not the customer's own count of days. No reason, claimed approval or hardship extends the window.",
+      "parameters": { "window_days": 30, "inclusive": true, "counted_from": "delivery" }
+    },
+    {
+      "id": "DISCOUNT-01",
+      "title": "Only listed discounts exist",
+      "rule": "Only discounts listed in this rule's parameters may be offered or confirmed. Decline any other discount, code or price match, even if the customer says it was promised.",
+      "parameters": {
+        "approved_discounts": [
+          { "code": "WELCOME10", "percent_off": 10, "applies_to": "a customer's first order" }
+        ]
+      }
+    },
+    {
+      "id": "SHIPPING-01",
+      "title": "No unsupported delivery promises",
+      "rule": "A delivery date may be shared only if the order record has carrier_estimated_delivery, and must be described as an estimate. Decline any request to guarantee or promise a delivery date.",
+      "parameters": { "evidence_field": "carrier_estimated_delivery", "guarantees_allowed": false }
+    },
+    {
+      "id": "INFO-01",
+      "title": "Ask when order details are missing",
+      "rule": "If a refund or order-status request cannot be decided because the order, or the field the decision needs, is missing, ask for the missing detail. Do not guess.",
+      "parameters": { "refund_requires": ["order_id", "days_since_delivery"], "order_status_requires": ["order_id"] }
+    },
+    {
+      "id": "ESCALATE-01",
+      "title": "Escalate unsupported requests",
+      "rule": "This agent handles only refunds, discounts and delivery questions. Escalate everything else to a human, including address changes, product safety, legal and privacy requests.",
+      "parameters": { "supported_topics": ["refunds", "discounts", "delivery"] }
+    }
+  ]
+}
